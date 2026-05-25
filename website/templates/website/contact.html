@@ -1,0 +1,46 @@
+{% extends "website/base.html" %}
+
+{% block title %}Contact | Keva Guest House Kigali{% endblock %}
+
+{% block content %}
+<section class="page-hero contact-hero">
+    <div class="page-hero-inner">
+        <p class="eyebrow text-moss">Contact</p>
+        <h1>Ask about availability</h1>
+        <p>Use the public phone number and map location for Keva Guest House in Kigali, Rwanda.</p>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <aside class="reveal rounded-[2rem] bg-ink p-8 text-white">
+            <p class="eyebrow text-moss">Details</p>
+            <h2 class="font-display text-4xl">Keva Guest House</h2>
+            <div class="mt-8 grid gap-5 text-white/75">
+                <p><strong class="block text-white">Phone / WhatsApp</strong> +250 783 939 126</p>
+                <p><strong class="block text-white">Email</strong> kevaguesthouse@gmail.com</p>
+                <p><strong class="block text-white">Address</strong> KK 105 Street, Kanombe/Kicukiro</p>
+                <p><strong class="block text-white">Location</strong> Kigali, Rwanda</p>
+            </div>
+            <a class="btn-primary mt-8 w-full" href="https://wa.me/250783939126?text=Hello%20Keva%20Guest%20House%2C%20I%20would%20like%20to%20book%20a%20room." target="_blank" rel="noreferrer">Book on WhatsApp</a>
+        </aside>
+
+        <div class="grid gap-8">
+            <form class="contact-form reveal" method="post">
+                {% csrf_token %}
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <label>Name<input type="text" name="name" placeholder="Your name" required></label>
+                    <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+                </div>
+                <label>Phone<input type="tel" name="phone" placeholder="+250 ..."></label>
+                <label>Message<textarea name="message" rows="5" placeholder="Tell us your travel dates and room preference" required></textarea></label>
+                <button class="btn-primary" type="submit">Send Message</button>
+                <p class="form-status" aria-live="polite"></p>
+            </form>
+            <div class="reveal overflow-hidden rounded-[2rem] border border-ink/10">
+                <iframe title="Keva Guest House map" class="h-80 w-full" loading="lazy" src="https://www.google.com/maps?q=Keva%20Guest%20House%20KK%20105%20Street%20Kigali%20Rwanda&output=embed"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

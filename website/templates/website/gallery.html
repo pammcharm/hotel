@@ -1,0 +1,24 @@
+{% extends "website/base.html" %}
+
+{% block title %}Gallery | Keva Guest House Kigali{% endblock %}
+
+{% block content %}
+<section class="page-hero gallery-hero">
+    <div class="page-hero-inner">
+        <p class="eyebrow text-moss">Gallery</p>
+        <h1>Explore the guest house</h1>
+        <p>Photo categories match public listing images: guest rooms, bathrooms, dining, living spaces, patio seating, and Kigali surroundings.</p>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="gallery-grid mx-auto max-w-7xl px-5 sm:px-8">
+        <figure class="reveal large"><img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80" alt="Keva Guest House exterior category"><figcaption>Outside & Patio</figcaption></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Guest room category"><figcaption>Rooms</figcaption></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=80" alt="Living area category"><figcaption>Living Areas</figcaption></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=80" alt="Breakfast category"><figcaption>Breakfast & Dining</figcaption></figure>
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1629079447777-1e605162dc8d?auto=format&fit=crop&w=900&q=80" alt="Bathroom"><figcaption>Bathroom</figcaption></figure>
+        <figure class="reveal wide"><img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80" alt="Kigali view category"><figcaption>Kigali Area</figcaption></figure>
+    </div>
+</section>
+{% endblock %}

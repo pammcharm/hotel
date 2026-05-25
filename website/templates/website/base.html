@@ -1,0 +1,104 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Keva Guest House in Kigali, Rwanda - accommodation near Kigali International Airport.">
+    <title>{% block title %}Keva Guest House{% endblock %}</title>
+    <script>
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: "#15201b",
+                        leaf: "#2f6f4e",
+                        moss: "#7fa37a",
+                        clay: "#c46d3b",
+                        linen: "#f8f4ed",
+                        mist: "#edf4f0"
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "Georgia", "serif"],
+                        sans: ["Inter", "ui-sans-serif", "system-ui"]
+                    },
+                    boxShadow: {
+                        soft: "0 24px 80px rgba(21, 32, 27, 0.12)"
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'website/css/style.css' %}">
+</head>
+<body class="bg-linen text-ink antialiased">
+    <header class="fixed inset-x-0 top-0 z-50 border-b border-white/20 bg-ink/80 text-white backdrop-blur-xl">
+        <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
+            <a href="{% url 'home' %}" class="flex items-center gap-3">
+                <span class="grid h-11 w-11 place-items-center rounded-full bg-white text-lg font-black text-leaf">K</span>
+                <span>
+                    <span class="block font-display text-xl leading-none">Keva</span>
+                    <span class="block text-xs uppercase tracking-[0.28em] text-white/70">Kigali Rwanda</span>
+                </span>
+            </a>
+
+            <button class="nav-toggle inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 md:hidden" aria-expanded="false" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-menu absolute left-5 right-5 top-24 hidden rounded-2xl bg-ink p-5 shadow-soft md:static md:block md:rounded-none md:bg-transparent md:p-0 md:shadow-none">
+                <div class="flex flex-col gap-2 md:flex-row md:items-center md:gap-1">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+                    <a class="nav-link {% if request.resolver_match.url_name == 'rooms' %}active{% endif %}" href="{% url 'rooms' %}">Rooms</a>
+                    <a class="nav-link {% if request.resolver_match.url_name == 'gallery' %}active{% endif %}" href="{% url 'gallery' %}">Gallery</a>
+                    <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a>
+                    <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a>
+                    <a class="ml-0 mt-3 inline-flex items-center justify-center rounded-full bg-clay px-5 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-ink md:ml-3 md:mt-0" href="https://wa.me/250783939126?text=Hello%20Keva%20Guest%20House%2C%20I%20would%20like%20to%20book%20a%20room." target="_blank" rel="noreferrer">WhatsApp Booking</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <a class="whatsapp-float" href="https://wa.me/250783939126?text=Hello%20Keva%20Guest%20House%2C%20I%20would%20like%20to%20book%20a%20room." target="_blank" rel="noreferrer" aria-label="Book on WhatsApp">
+        <span>WhatsApp</span>
+    </a>
+
+    <footer class="bg-ink px-5 py-12 text-white sm:px-8">
+        <div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.5fr_1fr_1fr]">
+            <div>
+                <p class="font-display text-3xl">Keva Guest House</p>
+                <p class="mt-4 max-w-xl text-white/70">A Kigali guest house in Kanombe/Kicukiro near Kigali International Airport, with restaurant, bar, free parking, Wi-Fi, and airport shuttle options.</p>
+            </div>
+            <div>
+                <p class="font-bold">Pages</p>
+                <div class="mt-3 grid gap-2 text-white/70">
+                    <a href="{% url 'rooms' %}">Rooms</a>
+                    <a href="{% url 'gallery' %}">Gallery</a>
+                    <a href="{% url 'contact' %}">Contact</a>
+                </div>
+            </div>
+            <div>
+                <p class="font-bold">Contact</p>
+                <div class="mt-3 grid gap-2 text-white/70">
+                    <span>+250 783 939 126</span>
+                    <span>KK 105 Street, Kanombe</span>
+                    <span>Kigali, Rwanda</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'website/js/main.js' %}"></script>
+</body>
+</html>

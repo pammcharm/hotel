@@ -1,0 +1,22 @@
+{% extends "website/base.html" %}
+
+{% block title %}Rooms | Keva Guest House Kigali{% endblock %}
+
+{% block content %}
+<section class="page-hero rooms-hero">
+    <div class="page-hero-inner">
+        <p class="eyebrow text-moss">Rooms</p>
+        <h1>Choose your room</h1>
+        <p>Room options found in public listings, including private rooms and a budget dormitory bed option. Prices can change by date and platform.</p>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="mx-auto grid max-w-7xl gap-7 px-5 sm:px-8 md:grid-cols-2">
+        {% include "website/partials/room_card.html" with image="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=80" title="Standard Double Room" price="From about $29 / night" description="Queen-bed room listed at about 237 square feet with flat-screen TV, desk, wardrobe, private entrance, fan, mosquito net, towels, slippers, and bathroom amenities." amenity_one="Queen bed" amenity_two="Breakfast included" amenity_three="Private bath" %}
+        {% include "website/partials/room_card.html" with image="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1000&q=80" title="Single Room" price="From about $13 / night" description="Twin-bed room listed at about 194 square feet for one guest, with private bathroom, desk, wardrobe, cable channels, towels, fan, and mosquito net." amenity_one="Twin bed" amenity_two="Breakfast included" amenity_three="Private bath" %}
+        {% include "website/partials/room_card.html" with image="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80" title="Bed in 8-Bed Dormitory" price="From about $9 / night" description="A bunk-bed option listed at about 323 square feet with shared bathroom access, desk, wardrobe, towels, mosquito net, and ground-floor accessibility." amenity_one="Bunk bed" amenity_two="Breakfast included" amenity_three="Shared bath" %}
+        {% include "website/partials/room_card.html" with image="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=80" title="Family Rooms" price="Check availability" description="Public listings describe family rooms among the accommodation options, with private bathrooms, work desks, TV, wardrobe, and Wi-Fi." amenity_one="Family rooms" amenity_two="Free Wi-Fi" amenity_three="Parking" %}
+    </div>
+</section>
+{% endblock %}
